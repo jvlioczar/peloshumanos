@@ -145,6 +145,10 @@ ARGS_RAW = [
      'Generaliza a partir dos divórcios litigiosos, que são minoria, ignora que a partilha segue o regime de bens, que quem mais perde renda no divórcio é a mulher e que, em média, os homens casados vivem mais, e salta de um risco do contrato para a distância das mulheres'),
     ('B26', 'Feio não tem chance: a pílula preta é a verdade final', ['Aparência é destino', 'Para incel não tem saída', 'É genética, não adianta tentar'],
      'Transforma uma desvantagem real, a da aparência, em destino, quando os casais se formam entre pessoas de aparência parecida e a convivência muda o que se acha atraente, e entrega a quem já sofre uma explicação sem saída que anda junto com mais depressão e, numa minoria, com o ódio às mulheres'),
+    ('B27', 'Mulher quer igualdade, mas não quer carregar cimento', ['Igualdade só para o que é bom', 'Quero ver mulher na obra', 'Então vai servir no Exército também'],
+     'Confunde igualdade com fazer as mesmas tarefas: o feminismo pede igual consideração, os mesmos critérios de seleção e salário igual, não que cada mulher faça tudo; só uma pequena parte dos homens trabalha na construção, as mulheres já fazem trabalho pesado, pago e não pago, e as que vão para a obra encontram assédio, falta de banheiro e equipamento feito para homens'),
+    ('B28', 'Futebol feminino é horrível', ['Ninguém assiste futebol de mulher', 'Mulher não sabe jogar bola', 'Perde até para time de garotos'],
+     'Compara categorias que o esporte separa de propósito, como se o peso-pena devesse vencer o peso-pesado, e julga uma modalidade proibida por décadas, com base muito menor e pouco investimento, como se tivesse a mesma história; o mesmo juízo nunca se aplica à várzea e às divisões inferiores masculinas, que têm menos técnica que a elite e lotam estádios'),
 
     # ---------- C. Racismo ----------
     ('C1', 'Não existe racismo aqui, somos todos misturados', ['Somos uma democracia racial', 'O Brasil é uma democracia racial', 'Aqui todo mundo tem um pé na cozinha', 'Racismo é problema dos Estados Unidos'],

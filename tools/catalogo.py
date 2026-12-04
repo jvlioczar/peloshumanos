@@ -150,7 +150,9 @@ ARGS_RAW = [
     ('B28', 'Futebol feminino é horrível', ['Ninguém assiste futebol de mulher', 'Mulher não sabe jogar bola', 'Perde até para time de garotos'],
      'Compara categorias que o esporte separa de propósito, como se o peso-pena devesse vencer o peso-pesado, e julga uma modalidade proibida por décadas, com base muito menor e pouco investimento, como se tivesse a mesma história; o mesmo juízo nunca se aplica à várzea e às divisões inferiores masculinas, que têm menos técnica que a elite e lotam estádios'),
     ('B29', 'Se ela é liberada, está disponível para qualquer um', ['Postou foto sensual, quer ser assediada', 'Fala de sexo, então topa tudo', 'Já ficou com ele, por que não comigo?'],
-     'Confunde ser sexualmente ativa, expressiva e aberta com ser sexualmente acessível: o consentimento é dado a uma pessoa, para um ato e num momento, pode ser retirado e não se presume do silêncio, da roupa, de uma foto, de um flerte nem de parceiros anteriores, e as leis de proteção à vítima proíbem usar a vida sexual dela como prova de que consentiu'),
+     'Confunde ser sexualmente ativa, expressiva, sexy, com ser sexualmente acessível: o consentimento é dado a uma pessoa, para um ato e num momento, pode ser retirado e não se presume do silêncio, da roupa, de uma foto, de um flerte nem de parceiros anteriores, e as leis de proteção à vítima proíbem usar a vida sexual dela como prova de que consentiu'),
+    ('B30', 'Mulher dirige pior que homem', ['Mulher no volante, perigo constante', 'Só podia ser mulher', 'Mulher não sabe estacionar'],
+     'Lembra a barbeiragem quando é dela e esquece quando é dele, enquanto os dados de mortes, velocidade e álcool apontam sobretudo para os homens; a diferença real está em manobras lentas e, em dados antigos, em batidas leves por quilômetro, que encolhem quando se ajusta pela quilometragem, e nada disso faz de ninguém um "perigo constante"'),
 
     # ---------- C. Racismo ----------
     ('C1', 'Não existe racismo aqui, somos todos misturados', ['Somos uma democracia racial', 'O Brasil é uma democracia racial', 'Aqui todo mundo tem um pé na cozinha', 'Racismo é problema dos Estados Unidos'],

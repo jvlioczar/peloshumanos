@@ -38,7 +38,7 @@ def _publicacoes():
     """Primeira publicação de cada página de argumento (primeiro commit que a criou), para o datePublished."""
     import subprocess
     try:
-        saida = subprocess.run(['git', '-C', OUT, 'log', '--diff-filter=A', '--name-only', '--format=@%ad', '--date=short', '--', 'argumentos'], capture_output=True, text=True, encoding='utf-8', timeout=60).stdout
+        saida = subprocess.run(['git', '-C', OUT, 'log', '--diff-filter=A', '--name-only', '--format=@%ad', '--date=short', '--', 'argumentos', 'politicas', 'ruins'], capture_output=True, text=True, encoding='utf-8', timeout=60).stdout
     except Exception:
         return {}
     pub, data = {}, None

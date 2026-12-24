@@ -232,7 +232,7 @@ details.item[open]{background:var(--cartao);border-radius:10px;box-shadow:inset 
 .erro{scroll-margin-top:90px}.erro:target{box-shadow:0 0 0 3px var(--ouro)}
 
 /* treino */
-.sel{flex:1;border:1.5px solid var(--linha);background:var(--cartao);border-radius:99px;padding:10px 16px;font:inherit;color:var(--tinta)}
+.sel{flex:1;min-width:0;max-width:100%;text-overflow:ellipsis;border:1.5px solid var(--linha);background:var(--cartao);border-radius:99px;padding:10px 16px;font:inherit;color:var(--tinta)}
 .flash{background:var(--noite);color:#fff;border-radius:26px 26px 26px 6px;padding:clamp(20px,4vw,38px);min-height:260px}
 .flash-m{display:flex;justify-content:space-between;margin:0 0 14px;font-size:.88rem;color:var(--sobre2)}#t-cod{background:#fff;border-radius:99px;padding:1px 10px;font-weight:700}
 .flash-q{font:500 italic clamp(1.45rem,3.6vw,2.2rem)/1.2 var(--serif);margin:0 0 18px}
@@ -282,7 +282,7 @@ details.item[open]{background:var(--cartao);border-radius:10px;box-shadow:inset 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* ---------- identidade: creme, verde-tinta, marca-texto, lilás e laranja ---------- */
-:root{--serif:'Mozilla Headline',system-ui,sans-serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--amarelo:#ffeb5b;--lilas:#dee6fa;--laranja:#d9602a;--tinta2:#141f3a}
+:root{--serif:'Mozilla Headline',system-ui,sans-serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--amarelo:#ffeb5b;--lilas:#dee6fa;--laranja:#c04f1c;--tinta2:#141f3a}
 body{color:#141f3a;font-size:16.5px}
 h1,h2{font-weight:800;color:var(--tinta2);letter-spacing:-.02em;font-variation-settings:normal}h3{font-weight:700;font-variation-settings:normal}
 h1{font-size:clamp(2.3rem,5.4vw,4rem)}h2{font-size:clamp(1.8rem,3.8vw,3rem)}
@@ -304,7 +304,7 @@ html{scroll-padding-top:150px}
 .etiqueta{margin:0 0 18px}.etiqueta span,.cod,.selo,.selo-c,.ti,.tese-c span,.retorno span,.dita span{font-family:var(--mono)!important}
 .etiqueta span{background:var(--amarelo);padding:4px 12px;border-radius:4px;font-size:.84rem}
 .capa h1{font-weight:800;font-size:clamp(2.6rem,6.6vw,5rem);line-height:1.04}
-.capa .lede{max-width:44em;margin:1.2rem auto 1.5rem;font-size:clamp(1rem,1.5vw,1.14rem);color:#2e4a24}
+.capa .lede{max-width:44em;margin:1.2rem auto 1.5rem;font-size:clamp(1rem,1.5vw,1.14rem);color:#24365e}
 .busca-h{position:relative;max-width:620px;margin:0 auto}
 .busca-h input{width:100%;border:1.5px solid var(--tinta);border-radius:99px;padding:15px 22px;font:inherit;font-size:1.05rem;background:var(--cartao);color:var(--tinta2);box-shadow:4px 4px 0 var(--tinta)}
 .hres{position:absolute;left:0;right:0;top:calc(100% + 10px);background:var(--cartao);border:1.5px solid var(--tinta);border-radius:16px;overflow:hidden;z-index:30;text-align:left}
@@ -608,6 +608,8 @@ details.item summary:hover{background:#ffeb5b66}details.item[open]{background:#f
 @media(max-width:760px){.barra-f{position:sticky;top:var(--barra-top,80px);padding-bottom:6px}}
 /* Celular estreito: cabeçalho cabe em 375px sem empurrar o botão do menu para fora da tela */
 @media(max-width:420px){.marca{font-size:.84rem;padding-right:12px;gap:8px}.bbusca{padding:7px 11px}.idioma{margin-left:0}.hamb{margin-right:0}}
+/* Celular pequeno (320px): marca, busca, idioma e menu um pouco menores, todos dentro da pílula */
+@media(max-width:374px){.topo-in{gap:4px}.marca{font-size:.74rem;padding:6px 8px 6px 6px;gap:6px}.marca svg{width:26px;height:26px}.bbusca{padding:6px 8px}.idioma{padding:5px 6px}.hamb{font-size:1.4rem;padding-inline:4px}}
 
 .glos-filtros input{flex:1 1 240px}.glos-filtros .sel{flex:0 1 260px}#gn{font-size:.9rem;color:var(--tinta2)}
 .glos-az{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 18px}.glos-az a{min-width:34px;text-align:center;padding:5px 8px;border:1.5px solid var(--tinta);border-radius:8px;font:700 .9rem var(--sans);text-decoration:none;color:var(--tinta);background:var(--cartao)}.glos-az a:hover{background:var(--amarelo,#ffeb5b)}.glos-az a.off{opacity:.3;pointer-events:none}

@@ -320,7 +320,7 @@ def _data_fonte(path):
 REV_ARG = {a['slug']: c for c, a in ARGS.items()}
 
 def dados(path, title, desc, url, tipo, trilha, pergunta=None):
-    org = {'@type': 'Organization', 'name': 'BiblioVerse', 'url': 'https://biblioverse.org'}
+    org = {'@type': 'Organization', 'name': 'BiblioVerse', 'url': 'https://biblioverse.org', 'logo': 'https://biblioverse.org/images/logo.png'}
     site = {'@type': 'WebSite', '@id': SITE + '/#site', 'name': NOME, 'url': SITE + '/', 'inLanguage': 'pt-BR', 'publisher': org}
     if path == 'index.html': grafo = [site]
     else:
@@ -382,7 +382,7 @@ def page(path, title, desc, corpo, atual='', tipo='WebPage', trilha=(), pergunta
 <button class="bbusca" type="button" aria-label="Buscar um argumento"><svg class="lupa" width="20" height="20" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path fill="currentColor" d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg><span> Buscar</span> <kbd>Ctrl K</kbd></button>
 <button class="hamb" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
 </div></header>
-<div id="busca" hidden><div class="bcx" role="dialog" aria-label="Buscar um argumento"><input id="q" type="search" placeholder="Digite a frase que você ouviu" autocomplete="off"/><div class="res" id="res"></div></div></div>
+<div id="busca" hidden><div class="bcx" role="dialog" aria-label="Buscar um argumento"><input id="q" type="search" aria-label="Buscar um argumento" placeholder="Digite a frase que você ouviu" autocomplete="off"/><div class="res" id="res"></div></div></div>
 <main id="main">{corpo}</main>
 <footer class="rodape"><div class="wrap rodape-in">
 <div><strong>{NOME}</strong><p>Os argumentos usados para justificar que alguns humanos contem menos, na sua versão mais forte, com o que acertam e onde falham.</p><p>Site irmão do <a href="{IRMAO}">Guia de Argumentação Pelos Animais</a>. Parte da <a href="https://biblioverse.org">BiblioVerse</a>.</p><p class="licenca">Textos e imagens originais sob licença <a rel="license noopener" href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank">CC BY 4.0</a>: compartilhe e adapte, citando a fonte. Material de terceiros citado ou linkado segue a licença de origem.</p></div>
@@ -550,7 +550,7 @@ def paginas_ruins():
 def espectro():
     E_ = politicas.ESPECTRO
     lados = ''.join(f'<div class="lado"><h3>{e(t)}</h3><ul>' + ''.join(f'<li><a href="politicas/{s}.html"><b>{e(n)}</b></a> {e(d)}</li>' for n, d, s in vs) + '</ul></div>' for t, vs in E_['lados'])
-    return f'<section class="equilibrio" id="espectro"><h2>{e(E_["titulo"])}</h2><p>{e(E_["intro"])}</p><div class="lados" style="display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">{lados}</div><p>{e(E_["fecho"])}</p></section>'
+    return f'<section class="equilibrio" id="espectro"><h2>{e(E_["titulo"])}</h2><p>{e(E_["intro"])}</p><div class="lados" style="display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))">{lados}</div><p>{e(E_["fecho"])}</p></section>'
 
 def paginas_politicas():
     tons = list(CAT.CORES.values())

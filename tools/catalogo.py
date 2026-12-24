@@ -13,7 +13,7 @@ PARTES = {
     'ESC': ('Escudos', 'Como a conversa é evitada', 'As evasões que servem a qualquer preconceito e os ataques dirigidos aos movimentos, e não aos argumentos.'),
 }
 
-CORES = {'A': '#b8460f', 'B': '#b0306e', 'C': '#7b3fa0', 'D': '#1d63b8', 'E': '#8a6100', 'F': '#0b7268', 'G': '#c22f2f', 'H': '#d4487a', 'I': '#5e6c0e', 'J': '#2f4a7a', 'K': '#0a6f8f', 'L': '#8a4d2c', 'M': '#46607a', 'N': '#4b3f8f', 'O': '#8f6a1f'}
+CORES = {'A': '#b8460f', 'B': '#b0306e', 'C': '#7b3fa0', 'D': '#1d63b8', 'E': '#8a6100', 'F': '#0b7268', 'G': '#c22f2f', 'H': '#c93c6e', 'I': '#5e6c0e', 'J': '#2f4a7a', 'K': '#0a6f8f', 'L': '#8a4d2c', 'M': '#46607a', 'N': '#4b3f8f', 'O': '#8f6a1f'}
 
 # (código, parte, nome, movimento, pergunta de fundo, erro dominante)
 FAMILIAS_RAW = [

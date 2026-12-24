@@ -23,7 +23,7 @@
   //   3. palavras parecidas, para erros de digitação e variações ("imigrante" acha "imigrantes", "feminimo" acha "feminismo").
   // Dentro de cada faixa, palavra inteira ou no começo de palavra vale mais do que no meio de outra ("ovo" antes de "novo").
   var PESOS = [50, 30, 25, 10, 1];
-  var acha = function (campo, termo) {               // 0 = não está; 1 = no meio de uma palavra; 2 = começo de palavra
+  var achaTermo = function (campo, termo) {               // 0 = não está; 1 = no meio de uma palavra; 2 = começo de palavra
     var i = campo.indexOf(termo), r = 0;
     while (i >= 0) {
       if (i === 0 || /[^a-z0-9]/.test(campo.charAt(i - 1))) return 2;
@@ -66,7 +66,7 @@
     dados.forEach(function (d, ordem) {
       var i, c, k, faixa = 3, p = 0;
       // faixa 1: todas no título
-      for (i = 0; i < termos.length; i++) { k = acha(d.n[0], termos[i]); if (!k) { faixa = 0; break; } p += k; }
+      for (i = 0; i < termos.length; i++) { k = achaTermo(d.n[0], termos[i]); if (!k) { faixa = 0; break; } p += k; }
       if (faixa) {
         if (termos.length > 1 && d.n[0].indexOf(t) >= 0) p += 10;   // a frase inteira, nessa ordem
         achados.push({ d: d, f: 3, p: p, o: ordem }); return;
@@ -75,7 +75,7 @@
       faixa = 2; p = 0;
       for (i = 0; i < termos.length; i++) {
         var melhor = 0;
-        for (c = 0; c < 5; c++) { k = acha(d.n[c], termos[i]); if (k) { var v = PESOS[c] * (k === 2 ? 1 : 0.6); if (v > melhor) melhor = v; } }
+        for (c = 0; c < 5; c++) { k = achaTermo(d.n[c], termos[i]); if (k) { var v = PESOS[c] * (k === 2 ? 1 : 0.6); if (v > melhor) melhor = v; } }
         if (!melhor) { faixa = 0; break; }
         p += melhor;
       }
@@ -84,7 +84,7 @@
       p = 0;
       for (i = 0; i < termos.length; i++) {
         var achou = 0;
-        for (c = 0; c < 5 && !achou; c++) if (acha(d.n[c], termos[i])) achou = 1;
+        for (c = 0; c < 5 && !achou; c++) if (achaTermo(d.n[c], termos[i])) achou = 1;
         if (!achou) achou = parecida(d, termos[i]) * 0.9;
         if (!achou) return;
         p += achou;
@@ -123,7 +123,7 @@
 
   /* busca */
   var ov = $('#busca'), q = $('#q'), res = $('#res'), idx = -1;
-  function abre() { ov.hidden = false; q.value = ''; res.textContent = ''; q.focus(); carrega(function () { if (q.value) mostra(); }); }
+  function abre() { ov.hidden = false; q.value = ''; res.textContent = ''; q.focus(); carrega(function () { if (q.value) mostraBusca(); }); }
   function fecha() { ov.hidden = true; }
   $$('.bbusca').forEach(function (b) { b.addEventListener('click', abre); });
   ov.addEventListener('click', function (e) { if (e.target === ov) fecha(); });
@@ -131,7 +131,7 @@
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); abre(); }
     if (e.key === 'Escape') fecha();
   });
-  function mostra() {
+  function mostraBusca() {
     var t = norm(q.value).trim(); res.textContent = ''; idx = -1;
     if (t.length < 2 || !dados) return;
     var ach = procura(q.value, 20);
@@ -141,7 +141,7 @@
       var s = document.createElement('small'); s.textContent = d.s; a.appendChild(s); res.appendChild(a);
     });
   }
-  q.addEventListener('input', function () { carrega(mostra); });
+  q.addEventListener('input', function () { carrega(mostraBusca); });
   q.addEventListener('keydown', function (e) {
     var ls = $$('a', res); if (!ls.length) return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -180,7 +180,7 @@
   /* abas do capítulo */
   var abas = $$('.abas [role=tab]');
   if (abas.length) {
-    var mostra = function (b, foco) {
+    var mostraAba = function (b, foco) {
       abas.forEach(function (o) {
         var on = o === b; o.setAttribute('aria-selected', on); o.tabIndex = on ? 0 : -1;
         document.getElementById(o.getAttribute('aria-controls')).hidden = !on;
@@ -189,20 +189,20 @@
     };
     abas.forEach(function (b, i) {
       b.addEventListener('click', function () {
-        mostra(b);
+        mostraAba(b);
         history.replaceState(null, '', '#' + b.id.replace('tab-', ''));
         var w = $('.abas-w'); if (w && window.scrollY > w.offsetTop) window.scrollTo(0, w.offsetTop);
       });
       b.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight') mostra(abas[(i + 1) % abas.length], true);
-        if (e.key === 'ArrowLeft') mostra(abas[(i - 1 + abas.length) % abas.length], true);
+        if (e.key === 'ArrowRight') mostraAba(abas[(i + 1) % abas.length], true);
+        if (e.key === 'ArrowLeft') mostraAba(abas[(i - 1 + abas.length) % abas.length], true);
       });
     });
     var irAba = function () {
       var h = decodeURIComponent(location.hash.slice(1)), alvo = h && document.getElementById(h), b = abas[0];
       var p = h && (document.getElementById('p-' + h) || (alvo && alvo.closest('.painel')));
       if (p) b = $('#tab-' + p.id.slice(2)) || b;
-      mostra(b);
+      mostraAba(b);
       if (alvo) alvo.scrollIntoView();
     };
     irAba(); window.addEventListener('hashchange', irAba);

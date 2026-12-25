@@ -82,7 +82,7 @@ a.cartao:hover{box-shadow:0 12px 28px #152a5a22;transform:translateY(-2px)}
 .indice{position:sticky;top:84px;align-self:start;font-size:.9rem;max-height:calc(100vh - 100px);overflow:auto}
 .indice .ti{font:700 .74rem var(--sans);text-transform:uppercase;letter-spacing:.09em;color:var(--suave);margin:0 0 8px}
 .indice ul{list-style:none;margin:0;padding:0}.indice li ul{padding-left:12px;font-size:.84rem}
-.indice a{display:block;padding:3px 8px;color:var(--tinta);text-decoration:none;border-radius:7px}.indice a:hover{background:var(--areia)}
+.indice a{display:block;padding:5px 8px;color:var(--tinta);text-decoration:none;border-radius:7px}.indice a:hover{background:var(--areia)}
 .artigo{max-width:760px;min-width:0}
 .artigo h2{margin:2.4rem 0 .8rem}.artigo h2:first-child{margin-top:0}.artigo h3{margin:1.8rem 0 .6rem}
 .artigo p,.artigo ul,.artigo ol{margin:0 0 1em}.artigo li{margin-bottom:.45em}
@@ -423,7 +423,7 @@ details.item summary:hover{background:#ffeb5b66}details.item[open]{background:#f
 .rac-op b{font-family:var(--mono);margin-right:2px}.rac-op small{display:block;color:var(--suave);font-size:.84rem;margin-top:2px}
 .rac-fim{background:#fffad4;border:1.5px solid var(--tinta);border-radius:12px;padding:12px 16px;margin:18px 0 10px}
 .rac-bot{display:flex;gap:8px;margin-top:14px}
-.rac-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.rac-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
 .rac-item{background:#fff;border:1.5px solid var(--tinta);border-top:5px solid var(--c);border-radius:14px;padding:13px 16px}
 .rac-item h3{font-size:1.05rem;margin:0 0 8px}.rac-item h3 a{text-decoration:none;color:var(--tinta2)}
 .rac-item ul{list-style:none;margin:0;padding:0;font-size:.9rem}.rac-item li{padding:5px 0;border-top:1px solid var(--linha)}
@@ -662,3 +662,4 @@ details.item summary:hover{background:#ffeb5b66}details.item[open]{background:#f
 .indice-g li{break-inside:avoid;margin-bottom:.35em}
 
 .rodape .licenca{font-size:.8rem;opacity:.85;margin-top:10px}
+.bloco-cor.laranja .sec-cab a{color:inherit;text-decoration:underline}
